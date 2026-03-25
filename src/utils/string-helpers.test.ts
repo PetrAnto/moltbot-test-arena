@@ -37,6 +37,12 @@ describe('string-helpers', () => {
     it('should handle uppercase characters', () => {
       expect(slugify('KEEP CALM and CODE ON')).toBe('keep-calm-and-code-on');
     });
+
+    it('should handle consecutive and leading/trailing hyphens', () => {
+      expect(slugify('--hello--world--')).toBe('hello-world');
+      expect(slugify('  --hello--world--  ')).toBe('hello-world');
+      expect(slugify('hello--world')).toBe('hello-world');
+    });
   });
 
   describe('truncate', () => {
