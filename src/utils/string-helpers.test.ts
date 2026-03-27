@@ -37,6 +37,21 @@ describe('string-helpers', () => {
     it('should handle uppercase characters', () => {
       expect(slugify('KEEP CALM and CODE ON')).toBe('keep-calm-and-code-on');
     });
+
+    // Regression tests for leading/trailing/consecutive hyphens
+    it('should not produce leading or trailing hyphens', () => {
+      expect(slugify('--hello--world--')).toBe('hello-world');
+      expect(slugify('---')).toBe('');
+      expect(slugify('hello-')).toBe('hello');
+      expect(slugify('-hello')).toBe('hello');
+    });
+
+    it('should collapse consecutive hyphens into one', () => {
+      expect(slugify('hello---world')).toBe('hello-world');
+      expect(slugify('a--b--c')).toBe('a-b-c');
+      expect(slugify('hello___world')).toBe('hello-world');
+      expect(slugify('foo  bar')).toBe('foo-bar');
+    });
   });
 
   describe('truncate', () => {
